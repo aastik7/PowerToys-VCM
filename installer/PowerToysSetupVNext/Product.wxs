@@ -168,7 +168,7 @@
       <Custom Action="RestoreBuiltInNewContextMenu" Before="RemoveFiles" Condition="Installed AND (REMOVE=&quot;ALL&quot;)" />
 
       <!-- Remove the Video Conference Mute virtual camera registration when PowerToys is uninstalled -->
-      <Custom Action="UnregisterVideoConferenceCamera" Before="RemoveFiles" Condition="Installed AND (REMOVE=&quot;ALL&quot;)" />
+      <Custom Action="UnregisterVideoConferenceCamera" Before="RemoveFiles" Condition="Installed AND (REMOVE=&quot;ALL&quot;) AND NOT UPGRADINGPRODUCTCODE" />
 
     </InstallExecuteSequence>
 

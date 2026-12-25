@@ -204,6 +204,11 @@ void TwoWayPipeMessageIPC::end()
     impl->end();
 }
 
+bool TwoWayPipeMessageIPC::flush(unsigned long timeout_ms)
+{
+    return impl->flush(timeout_ms);
+}
+
 TwoWayPipeMessageIPC::TwoWayPipeMessageIPCImpl::TwoWayPipeMessageIPCImpl(
     std::wstring _input_pipe_name,
     std::wstring _output_pipe_name,
@@ -216,7 +221,19 @@ TwoWayPipeMessageIPC::TwoWayPipeMessageIPCImpl::TwoWayPipeMessageIPCImpl(
 
 void TwoWayPipeMessageIPC::TwoWayPipeMessageIPCImpl::send(std::wstring msg)
 {
+    {
+        std::scoped_lock lock(pending_output_mutex);
+        ++pending_output;
+    }
     output_queue.queue_message(msg);
+}
+
+bool TwoWayPipeMessageIPC::TwoWayPipeMessageIPCImpl::flush(unsigned long timeout_ms)
+{
+    std::unique_lock lock(pending_output_mutex);
+    return pending_output_done.wait_for(lock, std::chrono::milliseconds(timeout_ms), [this] {
+        return pending_output == 0 || closed.load();
+    });
 }
 
 void TwoWayPipeMessageIPC::TwoWayPipeMessageIPCImpl::start(HANDLE _restricted_pipe_token)
@@ -484,6 +501,14 @@ void TwoWayPipeMessageIPC::TwoWayPipeMessageIPCImpl::consume_output_queue_thread
             break;
         }
         send_pipe_message(message);
+        {
+            std::scoped_lock lock(pending_output_mutex);
+            if (pending_output > 0)
+            {
+                --pending_output;
+            }
+        }
+        pending_output_done.notify_all();
     }
 }
 

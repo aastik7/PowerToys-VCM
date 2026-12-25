@@ -313,6 +313,15 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        // Same request the General page sends for "Restart PowerToys as administrator".
+        public void RestartElevated(Func<string, int> sendRestartAsAdminMessage)
+        {
+            GeneralSettingsConfig.CustomActionName = "restart_elevation";
+            var outSettings = new OutGoingGeneralSettings(GeneralSettingsConfig);
+            var customAction = new GeneralSettingsCustomAction(outSettings);
+            sendRestartAsAdminMessage(customAction.ToString());
+        }
+
         public bool IsElevated
         {
             get

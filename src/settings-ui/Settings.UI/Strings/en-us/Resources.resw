@@ -7171,6 +7171,13 @@ Text uses the current drawing color.</value>
     <value>Clear</value>
   </data>
   <data name="VideoConference_RunAsAdminRequired.Title" xml:space="preserve">
-    <value>You need to run as administrator to modify these settings.</value>
+    <value>Video Conference Mute needs PowerToys to run as administrator.</value>
+  </data>
+  <data name="VideoConference_RunAsAdminRequired.Message" xml:space="preserve">
+    <value>It installs a virtual camera, which needs administrator rights. Restart PowerToys as administrator, or turn on "Always run as administrator" in General settings so it starts that way every time.</value>
+  </data>
+  <data name="VideoConference_RestartAsAdmin_Button.Content" xml:space="preserve">
+    <value>Restart PowerToys as administrator</value>
+    <comment>running PowerToys as a higher level user, account is typically referred to as an admin / administrator</comment>
   </data>
 </root>

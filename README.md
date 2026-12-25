@@ -1,3 +1,101 @@
+# PowerToys with Video Conference Mute (unofficial community build)
+
+> [!IMPORTANT]
+> This is an **unofficial** build of [Microsoft PowerToys](https://github.com/microsoft/PowerToys).
+> It is **not made, signed or supported by Microsoft**. Please don't report problems with it to the
+> Microsoft PowerToys project. Open an issue in this repository instead.
+
+## What this is
+
+Microsoft PowerToys with **Video Conference Mute (VCM)** put back in. Microsoft removed VCM in
+PowerToys v0.88 (January 2025, [microsoft/PowerToys#36772](https://github.com/microsoft/PowerToys/pull/36772)).
+Apart from the changes listed below, this repository is upstream PowerToys `main` as it was when this build was made.
+
+## How it differs from official PowerToys
+
+- **Video Conference Mute is back**:
+  - Hotkeys that work in any app: mute camera and microphone together (default `Win+Shift+Q`), mute only the
+    microphone (`Win+Shift+A`), mute only the camera (`Win+Shift+O`), and push-to-talk (`Win+Shift+I`).
+  - The on-screen toolbar that shows whether your microphone and camera are muted.
+  - The **"PowerToys VideoConference Mute"** virtual camera. It passes your real camera through, and shows a
+    blank or custom image while the camera is muted.
+  - Its Settings page, its group policy setting (`ConfigureEnabledUtilityVideoConferenceMute`), its Settings
+    command-line name, and its Bug Report Tool logs.
+- **The runner accepts Settings, Quick Access and other PowerToys parts that aren't Microsoft-signed.**
+  - **Upstream:** the runner only talks to a Settings / Quick Access / Settings CLI process that has a Microsoft
+    signature (`src/common/interop/pipe_caller_auth.cpp`). Builds like this one can't be Microsoft-signed, so
+    upstream Settings would do nothing here.
+  - **This build** also accepts a caller that is signed with the same certificate as the runner, or any caller
+    when the runner itself is unsigned (as the builds here are).
+  - **Still checked:** the caller's folder (`WinUI3Apps` next to the runner), its file name, and that its file
+    version matches the runner's. Rejected callers are still logged.
+  - **What this means:** with an unsigned build, anything that can replace files in the PowerToys install folder
+    can also drive the runner. For a per-user install that folder is writable by your own account.
+- **No camera clean-up on start.** Upstream PowerToys removes the VCM camera registration once, on startup. That
+  code is not in this build. The installer removes the camera registration only when you uninstall PowerToys,
+  not during upgrades.
+- **Other changes:**
+  - Settings has a "Restart PowerToys as administrator" button on the VCM page.
+  - VCM's own virtual camera no longer appears in its "Selected camera" list (a fix to the old VCM code).
+  - VCM's welcome (OOBE) page is not restored.
+  - The installer includes the 32-bit camera driver, so 32-bit apps can use the virtual camera too.
+  - The version number is our own (see below).
+- **Based on** upstream `main` at commit
+  [`13ce65c1e`](https://github.com/microsoft/PowerToys/commit/13ce65c1e76bf32f82c92095f1dbbade47567526)
+  (11 December 2026, after upstream release v0.102.3290). That was the newest upstream commit when this build was
+  made (12 December 2026). Upstream changes made after that date are not in this build until it is updated.
+- **Version numbers** are this project's own, starting at 0.1.0. They are not comparable with Microsoft's release
+  numbers.
+
+## Install
+
+1. If official PowerToys is installed, **uninstall it first** (Windows Settings > Apps). The two can't be
+   installed side by side, because they install to the same place under the same installer identity. Your
+   PowerToys settings are kept.
+2. Download `PowerToysUserSetup-<version>-x64.exe` from this repository's
+   [Releases](../../releases) page and run it. It installs for your Windows account only.
+3. Windows SmartScreen will warn you, because the installer isn't signed. Choose **More info > Run anyway**.
+
+## Using Video Conference Mute
+
+1. VCM needs PowerToys to **run as administrator**, because it registers a virtual camera. In PowerToys
+   Settings go to **General** and turn on **Always run as administrator**, then click
+   **Restart PowerToys as administrator**. (The VCM page has the same restart button.)
+2. Open **Video Conference Mute** in Settings and turn it on.
+3. In Zoom, Teams, Google Meet or any other app, pick **"PowerToys VideoConference Mute"** as the camera.
+   The camera hotkeys only work in apps that use this camera. The microphone hotkeys mute your microphone
+   in every app.
+
+## Known issues and limits
+
+- **No signature.** Builds aren't code-signed, so SmartScreen warns about the installer, and the relaxed signature
+  check described above applies.
+- **Only per-user x64 installers** are published for now. There are no machine-wide or ARM64 builds.
+- **Updates point to official PowerToys.** The built-in update check still looks at Microsoft's releases, so
+  PowerToys may offer to update to the official version. **Installing that update replaces this build and
+  removes VCM.** Turn off automatic update downloads in Settings > General if you want to avoid that.
+- **The virtual camera is DirectShow-based**, like the original VCM. Apps that only use the newer Windows camera
+  APIs (for example the Windows Camera app) may not list it.
+- **VCM itself is unchanged** from the version Microsoft removed in v0.88, apart from the fixes above, and it
+  has had far less testing than the rest of PowerToys.
+- **Telemetry** code is the same as upstream's. You can turn diagnostic data off in Settings > General.
+
+## License and credit
+
+- **License:** PowerToys is licensed under the [MIT License](LICENSE), and so is this build. The LICENSE file is
+  unchanged.
+- **Credit:** all credit for PowerToys, including Video Conference Mute, goes to Microsoft and the PowerToys
+  contributors.
+- **Trademarks:** "Microsoft" and "PowerToys" are trademarks of Microsoft Corporation. This project is not
+  affiliated with, endorsed by or sponsored by Microsoft.
+
+---
+
+# Upstream PowerToys README
+
+The rest of this file is Microsoft's original PowerToys README, unchanged. Its download and installation
+instructions are for official PowerToys, not for this build.
+
 <p align="center">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="./doc/images/readme/pt-hero.light.png" />

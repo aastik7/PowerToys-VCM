@@ -12,6 +12,7 @@ namespace winrt::PowerToys::Interop::implementation
         void Send(hstring const& msg);
         void Start();
         void End();
+        bool Flush(uint32_t timeoutMs);
         void Close();
 
     private:

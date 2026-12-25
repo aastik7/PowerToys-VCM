@@ -30,6 +30,10 @@ namespace winrt::PowerToys::Interop::implementation
     {
         _pipe->end();
     }
+    bool TwoWayPipeMessageIPCManaged::Flush(uint32_t timeoutMs)
+    {
+        return _pipe->flush(timeoutMs);
+    }
     void TwoWayPipeMessageIPCManaged::Close()
     {
         delete _pipe;

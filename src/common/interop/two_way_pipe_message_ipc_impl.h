@@ -19,6 +19,7 @@ public:
     void start(HANDLE _restricted_pipe_token);
     void start(HANDLE _restricted_pipe_token, const interop_auth::CallerPolicy& _caller_policy);
     void end();
+    bool flush(unsigned long timeout_ms);
 
 private:
     struct OwnedPipeHandle
@@ -138,6 +139,10 @@ private:
     HANDLE active_output_pipe_handle = INVALID_HANDLE_VALUE;
     HANDLE pipe_security_token = nullptr;
     std::atomic_bool closed = false;
+    // Messages accepted by send() that the output thread has not finished with yet (see flush()).
+    std::mutex pending_output_mutex;
+    std::condition_variable pending_output_done;
+    size_t pending_output = 0;
     TwoWayPipeMessageIPC::callback_function dispatch_inc_message_function;
     interop_auth::CallerPolicy caller_policy;
     interop_auth::VerificationCache caller_cache;

@@ -9,6 +9,8 @@ namespace PowerToys
             void Send(String msg);
             void Start();
             void End();
+            // Waits up to timeoutMs for queued messages to be written. Returns false on timeout.
+            Boolean Flush(UInt32 timeoutMs);
         }
     }
 }

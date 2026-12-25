@@ -67,7 +67,11 @@ namespace Microsoft.PowerToys.Settings.UI
             // send IPC Message
             ShellPage.SetRestartAdminSndMessageCallback(msg =>
             {
-                App.GetTwoWayIPCManager()?.Send(msg);
+                var ipc = App.GetTwoWayIPCManager();
+                ipc?.Send(msg);
+
+                // Send() only queues the message; make sure it reaches the runner before exiting.
+                ipc?.Flush(5000);
                 Environment.Exit(0); // close application
             });
 

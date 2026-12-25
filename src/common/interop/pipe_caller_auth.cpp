@@ -245,6 +245,109 @@ namespace interop_auth
             return result;
         }
 
+        // --- Community-build signer check -----------------------------------------------------------
+        // Unofficial builds of this fork cannot be Microsoft-signed. Besides a Microsoft signature we
+        // therefore accept a caller signed with the same certificate as the host process (the Runner),
+        // or any caller when the host process itself carries no signature. The directory, basename and
+        // version checks in AuthenticateProcess still apply in every case.
+        struct EmbeddedSigner
+        {
+            bool present = false; // file carries an embedded Authenticode signature
+            bool intact = false; // WinVerifyTrust accepts it (untampered and trusted)
+            std::vector<BYTE> leaf; // DER bytes of the signer's leaf certificate
+        };
+
+        EmbeddedSigner ReadEmbeddedSigner(const std::wstring& path)
+        {
+            EmbeddedSigner info;
+            HCERTSTORE hStore = nullptr;
+            HCRYPTMSG hMsg = nullptr;
+            if (!CryptQueryObject(CERT_QUERY_OBJECT_FILE,
+                                  path.c_str(),
+                                  CERT_QUERY_CONTENT_FLAG_PKCS7_SIGNED_EMBED,
+                                  CERT_QUERY_FORMAT_FLAG_BINARY,
+                                  0,
+                                  nullptr,
+                                  nullptr,
+                                  nullptr,
+                                  &hStore,
+                                  &hMsg,
+                                  nullptr))
+            {
+                return info;
+            }
+
+            DWORD signerSize = 0;
+            if (CryptMsgGetParam(hMsg, CMSG_SIGNER_INFO_PARAM, 0, nullptr, &signerSize) && signerSize > 0)
+            {
+                std::vector<BYTE> signerBuf(signerSize);
+                if (CryptMsgGetParam(hMsg, CMSG_SIGNER_INFO_PARAM, 0, signerBuf.data(), &signerSize))
+                {
+                    auto* signer = reinterpret_cast<CMSG_SIGNER_INFO*>(signerBuf.data());
+                    CERT_INFO certInfo = {};
+                    certInfo.Issuer = signer->Issuer;
+                    certInfo.SerialNumber = signer->SerialNumber;
+                    PCCERT_CONTEXT leaf = CertGetSubjectCertificateFromStore(
+                        hStore, X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, &certInfo);
+                    if (leaf)
+                    {
+                        info.present = true;
+                        info.leaf.assign(leaf->pbCertEncoded, leaf->pbCertEncoded + leaf->cbCertEncoded);
+                        CertFreeCertificateContext(leaf);
+                    }
+                }
+            }
+
+            CryptMsgClose(hMsg);
+            CertCloseStore(hStore, 0);
+
+            if (info.present)
+            {
+                info.intact = HasIntactAuthenticodeSignature(path);
+            }
+            return info;
+        }
+
+        const EmbeddedSigner& HostProcessSigner()
+        {
+            static const EmbeddedSigner signer = [] {
+                wchar_t buf[MAX_PATH * 2] = {};
+                const DWORD len = GetModuleFileNameW(nullptr, buf, ARRAYSIZE(buf));
+                if (len == 0 || len >= ARRAYSIZE(buf))
+                {
+                    // Cannot identify ourselves: mark as signed with an impossible certificate so that
+                    // nothing but a Microsoft signature is accepted (fail closed).
+                    EmbeddedSigner failClosed;
+                    failClosed.present = true;
+                    return failClosed;
+                }
+                return ReadEmbeddedSigner(std::wstring(buf, len));
+            }();
+            return signer;
+        }
+
+        bool MatchesHostProcessSigner(const std::wstring& callerPath)
+        {
+            const EmbeddedSigner& host = HostProcessSigner();
+            if (!host.present)
+            {
+                // Unsigned host (local/community build): the caller is accepted on directory, basename
+                // and version alone.
+                return true;
+            }
+            if (host.leaf.empty())
+            {
+                return false;
+            }
+            const EmbeddedSigner caller = ReadEmbeddedSigner(callerPath);
+            if (!caller.present || caller.leaf != host.leaf)
+            {
+                return false;
+            }
+            // A host whose signature verifies must not accept a tampered caller carrying the same cert.
+            return !host.intact || caller.intact;
+        }
+
         // --- Per-process verification cache -------------------------------------------------------
         // The cache itself is the header-only interop_auth::VerificationCache, owned per pipe server so
         // verdicts are physically partitioned by policy (key = pid + creation-time). Only the helper to
@@ -396,12 +499,12 @@ namespace interop_auth
                 // still enforced above. This relaxation is physically compiled out of Release.
                 signatureOk = true;
 #else
-                signatureOk = VerifyMicrosoftSignedMachineRoot(canonical);
+                signatureOk = VerifyMicrosoftSignedMachineRoot(canonical) || MatchesHostProcessSigner(canonical);
 #endif
             }
             if (!signatureOk)
             {
-                reason = L"not-microsoft-signed";
+                reason = L"signature-not-accepted";
             }
             else
             {

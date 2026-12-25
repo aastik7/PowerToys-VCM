@@ -37,7 +37,11 @@
                     IsClosable="False"
                     IsOpen="{x:Bind ViewModel.IsElevated, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
                     IsTabStop="True"
-                    Severity="Informational" />
+                    Severity="Warning">
+                    <InfoBar.ActionButton>
+                        <Button x:Uid="VideoConference_RestartAsAdmin_Button" Click="RestartAsAdmin_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
                 <InfoBar
                     x:Uid="GPO_SettingIsManaged"
                     IsClosable="False"

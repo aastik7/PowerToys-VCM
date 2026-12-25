@@ -57,6 +57,11 @@ namespace Microsoft.PowerToys.Settings.UI.Views
             InitializeComponent();
         }
 
+        private void RestartAsAdmin_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            ViewModel.RestartElevated(ShellPage.SendRestartAdminIPCMessage);
+        }
+
         public void RefreshEnabledState()
         {
             ViewModel.RefreshEnabledState();

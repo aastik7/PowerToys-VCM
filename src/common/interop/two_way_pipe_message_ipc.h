@@ -39,6 +39,9 @@ public:
     // Runner for its privileged server pipes; the existing start(HANDLE) keeps the gate disabled.
     void start(HANDLE _restricted_pipe_token, const interop_auth::CallerPolicy& caller_policy);
     void end();
+    // Waits until every message queued with send() has been written (or dropped because the pipe is
+    // closing), or until timeout_ms passes. Returns false on timeout.
+    bool flush(unsigned long timeout_ms);
 
 private:
     class TwoWayPipeMessageIPCImpl;
