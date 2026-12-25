@@ -11,7 +11,11 @@ Microsoft [removed Video Conference Mute in PowerToys 0.88.0](https://learn.micr
 <br clear="right">
 
 > [!WARNING]
-> **Experimental source release.** Camera registration requires administrator privileges. An unsigned build also relaxes the runner’s signature checks. Review the [security implications](#security-and-compatibility) before testing on Windows. This repository provides source code only.
+> **Experimental, unsigned installer.** Camera registration requires administrator privileges. This build relaxes the runner’s signature checks. Review the [security implications](#security-and-compatibility) before testing on Windows.
+
+**[Download PowerToys VCM 0.1.0 for Windows x64](https://github.com/aastik7/PowerToys-VCM/releases/download/v0.1.0-vcm/PowerToysUserSetup-0.1.0-x64.exe)** (348 MB) · [Release notes and SHA-256](https://github.com/aastik7/PowerToys-VCM/releases/tag/v0.1.0-vcm)
+
+The per-user installer upgrades VCM 0.0.1 in place. If you have official PowerToys installed, uninstall it first. The two versions share the same installation location.
 
 ## What changed from Microsoft PowerToys?
 
@@ -28,7 +32,7 @@ The comparison starts at [Microsoft commit `13ce65c1e`](https://github.com/micro
 
 ## Try the shortcuts
 
-After building and installing on a Windows test machine, open **PowerToys Settings → Video Conference Mute**. Use the administrator restart prompt, enable the module and select your physical camera. In each conferencing app, choose **PowerToys VideoConference Mute** as the camera.
+After installation on a Windows test machine, open **PowerToys Settings → Video Conference Mute**. Use the administrator restart prompt, enable the module and select your physical camera. In each conferencing app, choose **PowerToys VideoConference Mute** as the camera.
 
 | Default shortcut | Action |
 | --- | --- |
