@@ -52,6 +52,24 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             set => Set(ref showCloseMenu, value);
         }
 
+        public bool IsVideoConferenceBuild
+        {
+            get
+            {
+                var mfHandle = NativeMethods.LoadLibrary("mf.dll");
+                bool mfAvailable = mfHandle != IntPtr.Zero;
+                if (mfAvailable)
+                {
+                    NativeMethods.FreeLibrary(mfHandle);
+                }
+
+                var baseDir = AppContext.BaseDirectory;
+                var moduleFound = File.Exists(Path.Combine(baseDir, "PowerToys.VideoConferenceModule.dll"))
+                    || File.Exists(Path.Combine(baseDir, "..", "PowerToys.VideoConferenceModule.dll"));
+                return moduleFound && mfAvailable;
+            }
+        }
+
         public NavigationViewItem Selected
         {
             get => selected;

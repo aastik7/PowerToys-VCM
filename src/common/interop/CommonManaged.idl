@@ -6,6 +6,8 @@ namespace PowerToys
             static String GetProductVersion();
             static String GetProductVersionChannel();
             static String GetProductVersionSourceCommit();
+            static Windows.Foundation.Collections.IVector<String> GetAllActiveMicrophoneDeviceNames();
+            static Windows.Foundation.Collections.IVector<String> GetAllVideoCaptureDeviceNames();
         }
     }
 }

@@ -469,6 +469,26 @@ Thank you for using PowerToys!
 | Microsoft.PowerToys.PowerOCRCaptureEvent | Occurs when the user has created a capture for text extraction. |
 | Microsoft.PowerToys.PowerOCRInvokedEvent | Triggered when Text Extractor is invoked. |
 
+### Video Conference Mute
+<table style="width:100%">
+  <tr>
+    <th>Event Name</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Microsoft.PowerToys.VideoConference_CameraMuted</td>
+    <td>Triggered when the camera is turned off by Video Conference Mute.</td>
+  </tr>
+  <tr>
+    <td>Microsoft.PowerToys.VideoConference_EnableVideoConference</td>
+    <td>Occurs when Video Conference Mute is enabled.</td>
+  </tr>
+  <tr>
+    <td>Microsoft.PowerToys.VideoConference_MicrophoneMuted</td>
+    <td>Occurs when the microphone is muted by Video Conference Mute.</td>
+  </tr>
+</table>
+
 ### Workspaces
 
 | Event Name | Description |

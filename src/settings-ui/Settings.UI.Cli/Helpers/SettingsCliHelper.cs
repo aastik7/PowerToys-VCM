@@ -112,6 +112,7 @@ internal static class SettingsCliHelper
             "powerocr" => GpoApi.GetConfiguredTextExtractorEnabledValue(),
             "powerdisplay" => GpoApi.GetConfiguredPowerDisplayEnabledValue(),
             "zoomit" => GpoApi.GetConfiguredZoomItEnabledValue(),
+            "video conference" or "videoconference" => GpoApi.GetConfiguredVideoConferenceMuteEnabledValue(),
             "grabandmove" => GpoApi.GetConfiguredGrabAndMoveEnabledValue(),
             _ => GpoRuleConfigured.Unavailable,
         };

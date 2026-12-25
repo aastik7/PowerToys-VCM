@@ -1266,6 +1266,11 @@
     </Project>
     <Project Path="src/modules/ShortcutGuide/ShortcutGuideModuleInterface/ShortcutGuideModuleInterface.vcxproj" Id="e487304a-b1fb-4e6b-8e70-014051af5b99" />
   </Folder>
+  <Folder Name="/modules/videoconference/">
+    <Project Path="src/modules/videoconference/VideoConferenceModule/VideoConference.vcxproj" Id="5aba70de-3a3f-41f6-a1f5-d1f74f54f9bb" />
+    <Project Path="src/modules/videoconference/VideoConferenceProxyFilter/VideoConferenceProxyFilter.vcxproj" Id="ac2857b4-103d-4d6d-9740-926ebf785042" />
+    <Project Path="src/modules/videoconference/VideoConferenceShared/VideoConferenceShared.vcxproj" Id="459e0768-7ebd-4c41-bba1-6db3b3815e0a" />
+  </Folder>
   <Folder Name="/modules/Workspaces/">
     <Project Path="src/modules/Workspaces/WorkspacesCLI/WorkspacesCLI.vcxproj" Id="a3f4cd35-a455-41e7-bc03-1214cb841c9a" />
     <Project Path="src/modules/Workspaces/Workspaces.ModuleServices/Workspaces.ModuleServices.csproj">
@@ -1435,6 +1440,8 @@
     <BuildDependency Project="src/modules/previewpane/powerpreview/powerpreview.vcxproj" />
     <BuildDependency Project="src/modules/previewpane/SvgPreviewHandler/SvgPreviewHandler.csproj" />
     <BuildDependency Project="src/PackageIdentity/PackageIdentity.vcxproj" />
+    <BuildDependency Project="src/modules/videoconference/VideoConferenceModule/VideoConference.vcxproj" />
+    <BuildDependency Project="src/modules/videoconference/VideoConferenceProxyFilter/VideoConferenceProxyFilter.vcxproj" />
   </Project>
   <Project Path="src/Update/PowerToys.Update.vcxproj" Id="44ce9ae1-4390-42c5-bacc-0fd6b40aa203" />
   <Project Path="src/runner/UnitTests/UnitTests-Runner.vcxproj" Id="97bdacf8-261d-4e23-a708-a27e0b60e444" />

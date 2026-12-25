@@ -252,6 +252,10 @@ Generate-FileComponents -fileListName "AdvancedPasteAssetsFiles" -wxsFilePath $P
 Generate-FileList -fileDepsJson "" -fileListName AwakeImagesFiles -wxsFilePath $PSScriptRoot\Awake.wxs -depsPath "$PSScriptRoot..\..\..\$platform\Release\Assets\Awake"
 Generate-FileComponents -fileListName "AwakeImagesFiles" -wxsFilePath $PSScriptRoot\Awake.wxs
 
+#VideoConferenceFiles
+Generate-FileList -fileDepsJson "" -fileListName VideoConferenceAssetsFiles -wxsFilePath $PSScriptRoot\VideoConference.wxs -depsPath "$PSScriptRoot..\..\..\$platform\Release\Assets\VCM"
+Generate-FileComponents -fileListName "VideoConferenceAssetsFiles" -wxsFilePath $PSScriptRoot\VideoConference.wxs
+
 #ColorPicker
 Generate-FileList -fileDepsJson "" -fileListName ColorPickerAssetsFiles -wxsFilePath $PSScriptRoot\ColorPicker.wxs -depsPath "$PSScriptRoot..\..\..\$platform\Release\WinUI3Apps\Assets\ColorPicker"
 Generate-FileComponents -fileListName "ColorPickerAssetsFiles" -wxsFilePath $PSScriptRoot\ColorPicker.wxs

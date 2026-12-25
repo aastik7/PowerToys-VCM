@@ -10,6 +10,8 @@ namespace winrt::PowerToys::Interop::implementation
         static hstring GetProductVersion();
         static hstring GetProductVersionChannel();
         static hstring GetProductVersionSourceCommit();
+        static winrt::Windows::Foundation::Collections::IVector<hstring> GetAllActiveMicrophoneDeviceNames();
+        static winrt::Windows::Foundation::Collections::IVector<hstring> GetAllVideoCaptureDeviceNames();
     };
 }
 namespace winrt::PowerToys::Interop::factory_implementation

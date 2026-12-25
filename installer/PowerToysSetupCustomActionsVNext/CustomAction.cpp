@@ -14,6 +14,7 @@
 #include "../../src/common/version/version.h"
 #include "../../src/common/Telemetry/EtwTrace/EtwTrace.h"
 #include "../../src/common/utils/package.h"
+#include "../../src/common/utils/clean_video_conference.h"
 
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.Foundation.h>
@@ -333,6 +334,19 @@ UINT __stdcall CheckGPOCA(MSIHANDLE hInstall)
 
 LExit:
     UINT er = SUCCEEDED(hr) ? ERROR_SUCCESS : ERROR_INSTALL_FAILURE;
+    return WcaFinalize(er);
+}
+
+// Removes the Video Conference Mute virtual camera registration (made by the module with regsvr32) on uninstall.
+UINT __stdcall UnregisterVideoConferenceCameraCA(MSIHANDLE hInstall)
+{
+    HRESULT hr = S_OK;
+    UINT er = ERROR_SUCCESS;
+    hr = WcaInitialize(hInstall, "UnregisterVideoConferenceCameraCA");
+    ExitOnFailure(hr, "Failed to initialize");
+    clean_video_conference();
+LExit:
+    er = SUCCEEDED(hr) ? ERROR_SUCCESS : ERROR_INSTALL_FAILURE;
     return WcaFinalize(er);
 }
 

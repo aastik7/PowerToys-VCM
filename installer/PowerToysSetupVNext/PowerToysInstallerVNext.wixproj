@@ -20,6 +20,7 @@
     <PostBuildEvent>
       call move /Y ..\..\..\AdvancedPaste.wxs.bk ..\..\..\AdvancedPaste.wxs
       call move /Y ..\..\..\Awake.wxs.bk ..\..\..\Awake.wxs
+      call move /Y ..\..\..\VideoConference.wxs.bk ..\..\..\VideoConference.wxs
       call move /Y ..\..\..\BaseApplications.wxs.bk ..\..\..\BaseApplications.wxs
       call move /Y ..\..\..\CmdPal.wxs.bk ..\..\..\CmdPal.wxs
       call move /Y ..\..\..\ColorPicker.wxs.bk ..\..\..\ColorPicker.wxs
@@ -101,6 +102,7 @@
     <Compile Include="Product.wxs" />
     <Compile Include="AdvancedPaste.wxs" />
     <Compile Include="Awake.wxs" />
+    <Compile Include="VideoConference.wxs" />
     <Compile Include="BaseApplications.wxs" />
     <Compile Include="CmdPal.wxs" />
     <Compile Include="ColorPicker.wxs" />

@@ -260,6 +260,12 @@ try {
         RestoreThenBuild 'PowerToys.slnx' $commonArgs $Platform $Configuration
     }
 
+    # Video Conference Mute: 32-bit camera driver for 32-bit apps (goes to x86\$Configuration, used by VideoConference.wxs)
+    if ($Platform -eq 'x64') {
+        RunMSBuild 'src\modules\videoconference\VideoConferenceProxyFilter\VideoConferenceProxyFilterx86.sln' "$commonArgs /t:restore /p:RestorePackagesConfig=true" 'Win32' $Configuration
+        RunMSBuild 'src\modules\videoconference\VideoConferenceProxyFilter\VideoConferenceProxyFilterx86.sln' "$commonArgs /m" 'Win32' $Configuration
+    }
+
     $msixSearchRoot = Join-Path $repoRoot "$Platform\$Configuration"
     $msixFiles = Get-ChildItem -Path $msixSearchRoot -Recurse -Filter *.msix |
     Select-Object -ExpandProperty FullName

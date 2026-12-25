@@ -77,6 +77,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     [JsonSerializable(typeof(PowerRenameSettings))]
     [JsonSerializable(typeof(RegistryPreviewSettings))]
     [JsonSerializable(typeof(ShortcutGuideSettings))]
+    [JsonSerializable(typeof(VideoConferenceSettings))]
     [JsonSerializable(typeof(WorkspacesSettings))]
     [JsonSerializable(typeof(GrabAndMoveSettings))]
     [JsonSerializable(typeof(ZoomItSettings))]
@@ -120,6 +121,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     [JsonSerializable(typeof(RegistryPreviewProperties))]
     [JsonSerializable(typeof(ShortcutConflictProperties))]
     [JsonSerializable(typeof(ShortcutGuideProperties))]
+    [JsonSerializable(typeof(VideoConferenceConfigProperties))]
     [JsonSerializable(typeof(WorkspacesProperties))]
     [JsonSerializable(typeof(GrabAndMoveProperties))]
     [JsonSerializable(typeof(ZoomItProperties))]
@@ -179,6 +181,8 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     [JsonSerializable(typeof(SndPowerPreviewSettings))]
     [JsonSerializable(typeof(SndPowerRenameSettings))]
     [JsonSerializable(typeof(SndShortcutGuideSettings))]
+    [JsonSerializable(typeof(SndVideoConferenceSettings))]
+    [JsonSerializable(typeof(VideoConferenceSettingsIPCMessage))]
 
     // IPC Message Generic Wrapper Types (SndModuleSettings<T>)
     [JsonSerializable(typeof(SndModuleSettings<SndAutoHideCursorSettings>))]
@@ -194,6 +198,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
     [JsonSerializable(typeof(SndModuleSettings<SndPowerPreviewSettings>))]
     [JsonSerializable(typeof(SndModuleSettings<SndPowerRenameSettings>))]
     [JsonSerializable(typeof(SndModuleSettings<SndShortcutGuideSettings>))]
+    [JsonSerializable(typeof(SndModuleSettings<SndVideoConferenceSettings>))]
 
     public partial class SettingsSerializationContext : JsonSerializerContext
     {
